@@ -276,25 +276,25 @@ window.LIFE = {
     },
     {
       // Kept deliberately vague: no company names, no projects.
-      key: 'ops', name: 'Operations & DevRel', start: '2025-07-01', end: '2026-12-17', span: 'Jul 2025 – Dec 2026', more: '#/work',
-      blurb: 'Operations and developer relations at an AI startup.',
+      key: 'ops', name: 'Operations', start: '2025-07-01', end: '2026-12-17', span: 'Jul 2025 – Dec 2026', more: '#/work',
+      blurb: 'Operations at an AI startup.',
       page: {
-        label: '2025–2026', title: 'Operations & DevRel', when: 'Jul 2025 – Dec 2026',
-        text: 'Operations and developer relations at an AI startup.',
+        label: '2025–2026', title: 'Operations', when: 'Jul 2025 – Dec 2026',
+        text: 'Operations at an AI startup.',
       },
       leaves: [
-        { title: 'Operations and DevRel', year: 'Jul 2025 – Dec 2026', text: 'Mostly operations, with developer relations alongside, at an AI startup.' },
+        { title: 'Operations', year: 'Jul 2025 – Dec 2026', text: 'Operations at an AI startup.' },
       ],
     },
     {
-      key: 'now', name: 'Product manager', start: '2026-12-18', end: 'now', span: 'Dec 2026 – now', more: '#/work',
-      blurb: 'Working as a product manager, with DevRel on the side.',
+      key: 'now', name: 'PM & DevRel', start: '2026-12-18', end: 'now', span: 'Dec 2026 – now', more: '#/work',
+      blurb: 'Working in product management and developer relations.',
       page: {
-        label: '2026–now', title: 'Product manager', when: 'Dec 2026 – now',
-        text: 'Working as a product manager, with developer relations on the side.',
+        label: '2026–now', title: 'PM & DevRel', when: 'Dec 2026 – now',
+        text: 'Working in product management and developer relations.',
       },
       leaves: [
-        { title: 'Product manager, DevRel on the side', year: 'Dec 2026 – now', text: 'Working as a product manager, and doing developer relations on the side.' },
+        { title: 'PM and DevRel', year: 'Dec 2026 – now', text: 'Product management and developer relations, both as the day job.' },
       ],
     },
   ],
