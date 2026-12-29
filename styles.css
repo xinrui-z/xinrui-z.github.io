@@ -98,7 +98,8 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 
 .masthead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
 .page > .masthead { margin-bottom: 44px; }
-.wordmark { margin-left: -4px; font: 400 17px/1 var(--pixel); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; padding: 3px 4px; }
+/* The padding makes the name easier to hit; the margins take it back, so nothing moves. */
+.wordmark { margin: -5px 0 -5px -4px; font: 400 17px/1 var(--pixel); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; padding: 8px 4px; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
 .site-nav a {
   display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px;
@@ -118,7 +119,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .avatar-head { padding: 5px 10px 4px; background: var(--ink); color: var(--paper); font: 400 11px/1.4 var(--pixel); text-transform: uppercase; }
 .avatar-screen { padding: 6px; background: #fff; color: #111; }
 .avatar-screen svg { display: block; width: 128px; height: 128px; fill: currentColor; }
-.intro { margin-top: 20px; max-width: 54ch; color: var(--ink-soft); }
+.intro { margin-top: 20px; max-width: 54ch; color: var(--ink-soft); text-wrap: pretty; }
 
 .now { border: 2px solid var(--ink); background: var(--paper); }
 .now-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 12px 5px; background: var(--ink); color: var(--paper); }
@@ -134,13 +135,15 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
  * The script sets its height to reach just past the hero; the bottom dithers away. */
 .sky { position: absolute; top: 0; left: 0; right: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .sky canvas { display: block; image-rendering: pixelated; }
+/* Padded out to a size a thumb can hit (the margins take the room back, so the line does not grow);
+ * only the words themselves invert under the pointer. */
 .wx-toggle {
-  margin-left: 4px; padding: 0 2px; border: 0; background: none; color: var(--muted); cursor: pointer;
-  font: 400 10px/1 var(--pixel); text-transform: uppercase; vertical-align: 1px;
+  margin: -8px -4px -8px 0; padding: 8px 6px; border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: 400 11px/1 var(--pixel); text-transform: uppercase; vertical-align: 1px;
 }
 .wx-toggle::before { content: "["; }
 .wx-toggle::after { content: "]"; }
-.wx-toggle:hover { background: var(--ink); color: var(--paper); }
+.wx-toggle:hover { background: var(--ink) content-box; color: var(--paper); }
 
 /* The timeline window: the one loud thing on the page. */
 .timeline-figure { margin: 0; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); }
@@ -203,7 +206,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .lens-list li { position: relative; display: flex; flex-wrap: wrap; gap: 0 14px; padding-left: 16px; }
 .lens-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--ink); }
 .lens-list .when { min-width: 19ch; color: var(--muted); white-space: nowrap; }
-.lens-more { display: inline-block; margin-top: 8px; font: 400 11px/1.6 var(--pixel); text-transform: uppercase; }
+.lens-more { display: inline-block; margin-top: 4px; padding: 4px 0; font: 400 11px/1.6 var(--pixel); text-transform: uppercase; }
 .lens-more[hidden] { display: none; }
 .lens-close { display: none; }
 
@@ -217,6 +220,9 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 #timeline .tl-hit { fill: transparent; }
 #timeline .ch-name { font: 500 15px var(--display); }
 #timeline .ch-span { fill: var(--muted); font: 400 11px var(--mono); }
+/* On narrow screens the names and dates sit on the chart itself: a paper edge around each letter
+ * keeps the gridlines from running through the words. */
+#timeline .ch-name, #timeline .ch-span { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 #timeline .ch-bar { stroke: var(--ink); stroke-width: 2; }
 #timeline .tl-vine-line { fill: none; stroke: var(--ink); stroke-width: 2; }
 #timeline .tl-vine-tail { fill: var(--ink); }
@@ -225,7 +231,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 #timeline .tl-mark-dot { fill: var(--ink); }
 #timeline .tl-today-line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1 3; }
 #timeline .tl-now-cur { fill: var(--ink); animation: blink 1.1s steps(1) infinite; }
-#timeline .tl-now-label { font: 400 10px var(--pixel); text-transform: uppercase; }
+#timeline .tl-now-label { font: 400 11px var(--pixel); text-transform: uppercase; }
 #timeline .tl-me { pointer-events: none; }
 #timeline .tl-me-ink { fill: var(--ink); }
 #timeline .tl-me-paper { fill: var(--paper); }
@@ -262,13 +268,15 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 /* Every page shares the front page's frame, so the masthead and footer never move between pages.
  * Pages that are mostly prose keep a narrower column for comfortable line lengths. */
 .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 48px; }
+/* A page shorter than the window still fills it, and its footer rests at the bottom (see .footer). */
+.home, .page { min-height: 100vh; min-height: 100dvh; }
 .page:not(.wide) > :not(.masthead, .footer) { max-width: 656px; }
 .page h1 { margin: 10px 0 8px; font-size: 48px; line-height: 1.05; }
-.lede { max-width: 62ch; font-size: 15px; color: var(--ink-soft); }
+.lede { max-width: 62ch; font-size: 15px; color: var(--ink-soft); text-wrap: pretty; }
 .lede.small { font-size: 14px; }
 
 .prose { margin-top: 28px; }
-.prose p { margin-bottom: 18px; font-size: 16px; line-height: 1.8; }
+.prose p { margin-bottom: 18px; font-size: 16px; line-height: 1.8; text-wrap: pretty; }
 .prose h2 { margin: 36px 0 12px; font-size: 26px; }
 
 .work-sec { margin-top: 36px; padding-top: 18px; border-top: 2px solid var(--ink); }
@@ -342,7 +350,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .vis-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-bottom: 2px solid var(--ink); }
 .vis-facts div { padding: 10px 14px 12px 18px; }
 .vis-facts div + div { border-left: 1px dashed var(--muted); padding-left: 14px; }
-.vis-facts dt { font: 400 10px/1.6 var(--pixel); text-transform: uppercase; color: var(--muted); }
+.vis-facts dt { font: 400 11px/1.6 var(--pixel); text-transform: uppercase; color: var(--muted); }
 .vis-facts dd { margin: 2px 0 0; font: 400 29px/1.1 var(--tally); font-variant-numeric: tabular-nums; }
 
 .vis-lens { flex: 1; min-height: 128px; padding: 14px 18px 16px; }
@@ -386,6 +394,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .footer {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   margin-top: 48px; padding-top: 14px; border-top: 2px solid var(--ink);
+  position: sticky; top: 100vh; /* pushed down to the foot of a short page; where it falls on a long one */
 }
 .social { display: flex; gap: 6px; margin-left: -6px; }
 .social a, .theme-toggle {
@@ -395,7 +404,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .social a:hover, .theme-toggle:hover { background: var(--ink); color: var(--paper); }
 .social svg { width: 16px; height: 16px; fill: currentColor; }
 .social svg.px { width: 20px; height: 16px; }
-.footer-stamp { margin-left: auto; }
+.footer-stamp { margin-left: auto; white-space: nowrap; }
 .theme-toggle {
   gap: 8px; padding: 0 10px; border: 2px solid var(--ink); background: none; cursor: pointer;
   font: 400 11px/1 var(--pixel); text-transform: uppercase;
@@ -455,7 +464,7 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
   .vis-num { font-size: 54px; }
   .vis-facts div { padding-left: 12px; padding-right: 8px; }
   .vis-facts div:first-child { padding-left: 16px; }
-  .vis-country, .vis-rest { grid-template-columns: 12px minmax(64px, 7.5em) minmax(0, 1fr) 5.5ch; gap: 8px; font-size: 13px; }
+  .vis-country, .vis-rest { grid-template-columns: 12px minmax(64px, 9.5em) minmax(0, 1fr) 5.5ch; gap: 8px; font-size: 13px; }
 }
 
 /* Phones: tighten the menu and spread it edge to edge, so all five pages sit on one row
@@ -463,6 +472,10 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 @media (max-width: 420px) {
   .site-nav { flex-basis: calc(100% + 6px); justify-content: space-between; gap: 0; margin: 0 -3px; }
   .site-nav a { padding: 0 3px; }
+  /* The footer: icons and the switch on one row, the date on its own line under them. */
+  .footer { flex-wrap: wrap; row-gap: 4px; }
+  .footer-stamp { order: 1; flex-basis: 100%; margin-left: 0; }
+  .theme-toggle { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -473,11 +473,15 @@
           ? [{ x: X0, y: cy + 21 }, { x: X1, y: cy + 21, 'text-anchor': 'end' }]
           : [{ x: X0 - 26, y: cy - 1, 'text-anchor': 'end' }, { x: X0 - 26, y: cy + 15, 'text-anchor': 'end' }];
         const fill = ch.end ? CHAPTER_FILL[i % CHAPTER_FILL.length] : 'tl-p0';
+        // A chapter only days old is still drawn as a bar, not a dot. The open one ends at "now",
+        // so its bar grows back from there instead of poking out past the cursor.
+        const barW = Math.max(ch.end ? 8 : 14, xe - xs);
+        const barX = ch.end ? xs : Math.min(xs, xe - barW);
         g.append(
           svgEl('rect', { class: 'tl-hit', x: 0, y: cy - 20, width: W, height: G.compact ? 46 : 42 }),
           svgEl('text', { class: 'ch-name', ...nameAt }, ch.name),
           svgEl('text', { class: 'ch-span', ...spanAt }, span),
-          svgEl('rect', { class: 'ch-bar', x: xs, y: cy - 4, width: Math.max(8, xe - xs), height: 8, fill: `url(#${fill})` }));
+          svgEl('rect', { class: 'ch-bar', x: barX, y: cy - 4, width: barW, height: 8, fill: `url(#${fill})` }));
         layers.rows.append(g);
         track(g, `ch:${ch.key}`, 60 + i * 80);
 
